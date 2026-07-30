@@ -1,6 +1,6 @@
 return {
   'greggh/claude-code.nvim',
-  enabled = vim.fn.getenv 'PROJECT_CONTEXT' == 'personal',
+  -- enabled = vim.fn.getenv 'PROJECT_CONTEXT' == 'personal',
   dependencies = {
     'nvim-lua/plenary.nvim', -- Required for git operations
   },
