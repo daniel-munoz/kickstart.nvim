@@ -1,6 +1,6 @@
 return {
   'zbirenbaum/copilot.lua',
-  enabled = vim.fn.getenv 'PROJECT_CONTEXT' == 'personal',
+  enabled = false, -- vim.fn.getenv 'PROJECT_CONTEXT' == 'personal',
   cmd = 'Copilot',
   event = 'InsertEnter',
   config = function()

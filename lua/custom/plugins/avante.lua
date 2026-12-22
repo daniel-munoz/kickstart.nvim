@@ -1,10 +1,10 @@
 return {
   'yetone/avante.nvim',
-  enabled = vim.fn.getenv 'PROJECT_CONTEXT' == 'personal',
+  enabled = false, -- vim.fn.getenv 'PROJECT_CONTEXT' == 'personal',
   event = { 'BufReadPost', 'CmdlineEnter' }, -- More specific events for better lazy-loading
   version = false, -- Never set this value to "*"! Never!
   opts = {
-    provider = 'copilot', -- Default provider
+    provider = 'claude', -- Default provider
 
     -- Model configurations
     providers = {
@@ -25,23 +25,6 @@ return {
           temperature = 0, -- 0 for deterministic responses
           max_completion_tokens = 100000,
           timeout = 45000, -- 45 second timeout (adjusted from 30s)
-        },
-      },
-
-      copilot = {
-        model = 'gemini-2.5-pro',
-        debounce_ms = 200, -- Add debounce for potentially better performance
-        suggestion_auto_trigger = true, -- Enable auto-triggering if supported
-      },
-
-      gemini = {
-        endpoint = 'https://generativelanguage.googleapis.com/v1beta',
-        api_key_name = 'GEMINI_API_KEY', -- Instructs Avante to use vim.fn.getenv('GEMINI_API_KEY')
-        model = 'gemini-2.5-flash-preview-05-20',
-        extra_request_body = {
-          temperature = 0, -- 0 for deterministic responses
-          max_output_tokens = 65536, -- Max tokens for Gemini models, can be adjusted
-          timeout = 60000, -- 60 seconds timeout
         },
       },
     },
@@ -80,8 +63,6 @@ return {
     { 'hrsh7th/nvim-cmp', event = 'InsertEnter' }, -- Load on insert for autocompletion
 
     -- Provider integrations
-    { 'zbirenbaum/copilot.lua', lazy = true }, -- For provider = 'copilot' (GitHub Copilot)
-
     -- Image pasting
     {
       'HakonHarnes/img-clip.nvim',
@@ -102,6 +83,7 @@ return {
     -- Markdown rendering
     {
       'MeanderingProgrammer/render-markdown.nvim',
+      enabled = false, -- disabled: slow markdown rendering
       opts = {
         file_types = { 'markdown', 'Avante' },
         highlight = true, -- Enable syntax highlighting in rendered markdown
