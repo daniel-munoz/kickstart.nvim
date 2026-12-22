@@ -1,5 +1,6 @@
 return {
   '3rd/diagram.nvim',
+  enabled = false, -- disabled: slow markdown rendering
   dependencies = {
     '3rd/image.nvim',
   },
