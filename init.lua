@@ -1033,8 +1033,6 @@ vim.keymap.set('v', '<M-9>', '<Plug>CtrlSFVwordExec', { silent = true })
 
 require 'hydras'
 
-vim.ui.select = require('telescope').ui_select -- require('mini.pick').ui_select
-
 -- GitHub Copilot Chat keymaps
 vim.keymap.set('n', '<leader>cc', '<cmd>CopilotChatToggle<CR>', { desc = '[C]opilot [C]hat Toggle' })
 vim.keymap.set('n', '<leader>cl', '<cmd>CopilotChatLoad<CR>', { desc = '[C]opilot Chat [L]oad' })
