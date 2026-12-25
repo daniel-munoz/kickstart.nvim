@@ -8,6 +8,5 @@
 return {
   'christoomey/vim-tmux-navigator',
   'tpope/vim-fugitive',
-  'tversteeg/registers.nvim',
   'dyng/ctrlsf.vim',
 }
